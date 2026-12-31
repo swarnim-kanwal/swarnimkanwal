@@ -1,49 +1,36 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Gabarito } from "next/font/google";
+import { person, siteUrl } from "@/content/site";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { BackgroundFX } from "@/components/BackgroundFX";
-import { CustomCursor } from "@/components/CustomCursor";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+const display = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500"],
-});
+const title = "Swarnim Kanwal, frontend developer and integration engineer";
+const description =
+  "Portfolio of Swarnim Kanwal: client websites, sign-in and payment flows, and API integrations, from design to launch.";
 
 export const metadata: Metadata = {
-  title: "Swarnim Kanwal — Developer",
-  description:
-    "Developer specialising in web UI and healthcare system integration. Currently integrating Waystar into the Aztute platform via Mirth Connect, EDI processing, and API automation.",
-  keywords: [
-    "developer",
-    "frontend developer",
-    "healthcare integration",
-    "Mirth Connect",
-    "EDI",
-    "API integration",
-    "Swarnim Kanwal",
-  ],
-  authors: [{ name: "Swarnim Kanwal", url: "https://swarnimkanwal.dev" }],
+  // origin only: Next adds the /swarnimkanwal base path to generated URLs itself
+  metadataBase: new URL(new URL(siteUrl).origin),
+  title,
+  description,
+  authors: [{ name: person.name, url: siteUrl }],
+  alternates: { canonical: siteUrl },
   openGraph: {
-    title: "Swarnim Kanwal — Developer",
-    description:
-      "Developer specialising in web UI and healthcare system integration — Mirth Connect, EDI, API automation, and clean frontend work.",
+    title,
+    description,
+    url: siteUrl,
+    siteName: person.name,
     type: "website",
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Swarnim Kanwal — Developer",
-    description:
-      "Developer specialising in web UI and healthcare system integration — Mirth Connect, EDI, API automation, and clean frontend work.",
-  },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -52,18 +39,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable}`}
     >
-      <body className="bg-[#06000F] text-[#EDEDED] min-h-screen relative">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <BackgroundFX />
-          <CustomCursor />
-          {children}
-          <div className="grain" aria-hidden="true" />
-          <div className="vignette" aria-hidden="true" />
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
